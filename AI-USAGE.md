@@ -2,12 +2,19 @@
 
 Tools used:
 
-- Cursor — helped scaffold the .NET project, write Entity Framework models, the execute pipeline, tests, and these notes.
-- .NET templates and `dotnet ef` — created the Web API project, test project, and SQL Server migration.
+- Cursor — for scaffolding, Entity Framework models, the execute pipeline, tests, and these notes.
+- .NET templates and `dotnet ef` — for the Web API project, test project, and SQL Server migration.
 
-What I did myself:
+How they were used:
 
-- Chose the design: controller and service, read config from SQL every time, no proxy retry, fail closed, audit write before forward.
-- Reviewed the code and the tests against the assignment.
+- To write and edit code faster. I still chose the design and reviewed what went into the repo.
+
+Design choices:
+
+- Controller and service split
+- Read config from SQL on every request
+- No proxy retry
+- Fail closed
+- Audit write before forward
 
 I am responsible for the submitted solution.
