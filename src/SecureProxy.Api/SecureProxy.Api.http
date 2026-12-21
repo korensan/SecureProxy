@@ -1,0 +1,13 @@
+@SecureProxy.Api_HostAddress = http://localhost:5091
+
+POST {{SecureProxy.Api_HostAddress}}/api/proxy/execute
+Content-Type: application/json
+
+{
+  "clientId": "customer.get",
+  "json": {
+    "urlId": "123"
+  }
+}
+
+###

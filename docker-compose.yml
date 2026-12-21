@@ -1,0 +1,10 @@
+# Local SQL Server. Needs Docker Desktop.
+# Start later with: docker compose up -d
+services:
+  sqlserver:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Proxy_Local_123!"
+    ports:
+      - "1433:1433"
