@@ -2,7 +2,7 @@
 
 Tools used:
 
-- Cursor — for scaffolding, Entity Framework models, the execute pipeline, tests, and these notes.
+- Cursor — for the first project files, Entity Framework models, the execute pipeline, tests, and these notes.
 - .NET templates and `dotnet ef` — for the Web API project, test project, and SQL Server migration.
 
 How they were used:
