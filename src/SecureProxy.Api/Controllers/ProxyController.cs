@@ -4,15 +4,13 @@ using SecureProxy.Api.Services;
 
 namespace SecureProxy.Api.Controllers;
 
-// This class gets the request and sends back an answer.
-// It does not run the checks. It gives the work to ProxyService.
+// HTTP entry point. Policy and forwarding live in ProxyService.
 [ApiController]
 [Route("api/proxy")]
 public class ProxyController : ControllerBase
 {
     private readonly ProxyService _proxyService;
 
-    // .NET gives us ProxyService. We do not create it with new.
     public ProxyController(ProxyService proxyService)
     {
         _proxyService = proxyService;
@@ -36,13 +34,12 @@ public class ProxyController : ControllerBase
             HttpContext.TraceIdentifier,
             cancellationToken);
 
-        // Error from our proxy (unknown action, bad json, timeout, ...).
         if (result.Error is not null)
         {
             return StatusCode(result.StatusCode, new { error = result.Error });
         }
 
-        // Answer from the destination server. Keep its status and body.
+        // Preserve destination status and body.
         if (result.FromUpstream)
         {
             return new ContentResult

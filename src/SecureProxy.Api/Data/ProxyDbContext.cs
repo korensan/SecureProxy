@@ -3,8 +3,6 @@ using SecureProxy.Api.Entities;
 
 namespace SecureProxy.Api.Data;
 
-// This class talks to the database.
-// Each DbSet is one table.
 public class ProxyDbContext : DbContext
 {
     public ProxyDbContext(DbContextOptions<ProxyDbContext> options)

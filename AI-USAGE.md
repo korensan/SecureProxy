@@ -1,16 +1,9 @@
 # AI usage
 
-Tools used:
+The assignment allows documentation, search, IDE assistance, and AI tools, with disclosure. This file is that disclosure.
 
-- Cursor (Grok) — helped scaffold the .NET project, write Entity Framework models, the execute pipeline, tests, and these notes.
-- .NET templates and `dotnet ef` — created the Web API project, test project, and SQL Server migration.
+**Tool:** Cursor (AI coding assistant), plus `dotnet new` / `dotnet ef` for project and migration scaffolding.
 
-What I did myself:
+**Used for:** boilerplate, implementation of the execute pipeline, tests, and first drafts of these documents.
 
-- Chose the design: two classes (controller + service), read config from SQL every time, no proxy retry, fail closed, audit write before forward.
-- Reviewed the generated code and the test names against the assignment list.
--
-
-What AI was not used for:
-
-- Running this against a live production system.
+**Ownership:** I am responsible for the submitted design and code, including the choices in `DESIGN-NOTES.md` (fail closed, no config cache, no proxy retry, audit-before-forward, `IHttpClientFactory`). I can walk a request through the code and change it if a new requirement is added.

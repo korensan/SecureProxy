@@ -1,19 +1,19 @@
 # Defect report
 
-This project was built from a blank solution, not from a broken starter codebase. There was no existing proxy to debug.
+The solution was built from an empty .NET 8 project, not from a pre-broken codebase.
 
-Problems we caught while building, and how they were fixed:
+Issues addressed during implementation:
 
-1. **Caller could try to send a destination URL in JSON.** Extra fields are rejected unless the operation sets `AllowUnknownParameters`. Tests prove `destinationUrl` never reaches the mock destination.
+1. **Caller-supplied destination URL.** Extra JSON fields are rejected unless `AllowUnknownParameters` is true. The test that sends `destinationUrl` asserts the mock destination received nothing.
 
-2. **Path values like `../secret` could change the destination path.** `DestinationUrlBuilder` rejects `..`, `\`, and host changes. The path-traversal test asserts the mock got zero requests.
+2. **Path traversal in path parameters.** `DestinationUrlBuilder` rejects `..`, `\`, and host/scheme changes. The path-traversal test asserts the mock destination received nothing.
 
-3. **A new `HttpClient` per request would leak sockets.** The app uses `IHttpClientFactory` and a named client `destinations`.
+3. **HttpClient lifetime.** Outbound calls use `IHttpClientFactory` (`destinations`), not `new HttpClient()` per request.
 
-4. **Invalid AES-GCM tags must not be forwarded.** Decrypt failures return 400 and the mock destination stays empty.
+4. **Invalid AES-GCM tags.** Decrypt failure returns 400 and is not forwarded. Tests cover a flipped tag and malformed Base64.
 
-5. **Two people updating the same operation.** `RowVersion` is a concurrency token. A stale `PUT /api/operations/{id}` returns 409.
+5. **Stale configuration updates.** `Operation.RowVersion` is a concurrency token. A stale `PUT /api/operations/{id}` returns 409.
 
-6. **Audit after a destination answer can fail.** The caller still receives the destination response. The failure is written to the application log.
+6. **Audit update after a successful forward.** If the post-forward log update fails, the caller still receives the destination response. The failure is written to application logs.
 
-No open defects known in the current tests (19 passed).
+No failing tests at submission (`dotnet test`, 19 passed).

@@ -1,5 +1,5 @@
-# Local SQL Server. Needs Docker Desktop.
-# Start later with: docker compose up -d
+# Local SQL Server for development.
+# docker compose up -d
 services:
   sqlserver:
     image: mcr.microsoft.com/azure-sql-edge:latest

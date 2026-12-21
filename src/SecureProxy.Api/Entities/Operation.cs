@@ -33,7 +33,7 @@ public class Operation
 
     public EncryptionProfile? EncryptionProfile { get; set; }
 
-    // Used later to detect two people changing the same row
+    // Concurrency token. Stale updates return HTTP 409.
     public byte[] RowVersion { get; set; } = [];
 
     public DateTimeOffset CreatedAt { get; set; }

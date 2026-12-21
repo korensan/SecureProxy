@@ -104,7 +104,7 @@ public class ProxyService
                 cancellationToken);
         }
 
-        // 4. Size, json shape, urlId, and parameter rules.
+        // 4. Size limit, optional decrypt, then parameter rules.
         var jsonBytes = Encoding.UTF8.GetByteCount(request.Json.GetRawText());
         if (jsonBytes > operation.MaxRequestBytes)
         {
@@ -177,7 +177,7 @@ public class ProxyService
                 cancellationToken);
         }
 
-        // 6. No audit row => no call to the destination.
+        // 6. Audit insert is required before forward.
         RequestLog? log;
         try
         {

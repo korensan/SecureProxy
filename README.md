@@ -1,16 +1,16 @@
 # Secure Proxy API
 
-Backend-only proxy. Callers send an operation key. The proxy loads the destination from configuration and forwards only if every check passes.
+Backend-only proxy. Callers request a configured operation key. The proxy loads destination, method, and path from SQL Server and forwards only after every policy check passes.
 
-Read `DESIGN-NOTES.md` first. It is the short story of a request, the files to open in a review, and the decisions.
+See `DESIGN-NOTES.md` for request flow and design choices.
 
 ## Stack
 
 - .NET 8
 - ASP.NET Core Web API
 - Entity Framework Core
-- SQL Server (production)
-- SQLite in memory (tests only)
+- SQL Server
+- SQLite in memory for automated tests
 
 ## Build and test
 
@@ -18,11 +18,9 @@ Read `DESIGN-NOTES.md` first. It is the short story of a request, the files to o
 dotnet test
 ```
 
-19 tests. The mock destination records every HTTP call. Rejected cases check that it received nothing.
+Rejected-path tests assert that the mock destination received no HTTP request.
 
-## Run the API
-
-Needs SQL Server. On a Mac:
+## Run locally
 
 ```bash
 docker compose up -d
@@ -30,7 +28,7 @@ dotnet ef database update --project src/SecureProxy.Api
 dotnet run --project src/SecureProxy.Api --launch-profile http
 ```
 
-The API listens on `http://localhost:5091`.
+Listens on `http://localhost:5091`. Seed at least one destination and operation before expecting HTTP 200.
 
 ```bash
 curl -X POST http://localhost:5091/api/proxy/execute \
@@ -38,12 +36,10 @@ curl -X POST http://localhost:5091/api/proxy/execute \
   -d '{"clientId":"customer.get","json":{"urlId":"123"}}'
 ```
 
-You also need a destination row and an operation row in SQL before this returns 200.
+`appsettings.json` contains a local connection string and a local encryption key for development only.
 
-Local connection string is in `src/SecureProxy.Api/appsettings.json`. The password and `EncryptionKeys:local` are for local development only.
-
-## Other docs
+## Documents
 
 - `DESIGN-NOTES.md` — architecture
-- `DEFECT-REPORT.md` — issues found while building
-- `AI-USAGE.md` — AI tools used
+- `DEFECT-REPORT.md` — issues found during implementation
+- `AI-USAGE.md` — AI assistance disclosure

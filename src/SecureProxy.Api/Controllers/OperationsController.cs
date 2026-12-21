@@ -5,7 +5,7 @@ using SecureProxy.Api.Models;
 
 namespace SecureProxy.Api.Controllers;
 
-// Updates operation config. Used to show 409 when two people edit the same row.
+// Configuration updates with RowVersion concurrency (HTTP 409 on conflict).
 [ApiController]
 [Route("api/operations")]
 public class OperationsController : ControllerBase
